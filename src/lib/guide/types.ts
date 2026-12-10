@@ -39,9 +39,9 @@ export const resort = {
   label: 'Санаторий «Актёр»'
 };
 
-export const listings = { href: '/#lots', label: 'Подборка апартаментов' };
-export const layouts = { href: '/#plans', label: 'Планировки на сайте' };
-export const calculator = { href: '/#calc', label: 'Калькулятор аренды' };
-export const location = { href: '/#location', label: 'Карта комплекса' };
-export const gallery = { href: '/#gallery', label: 'Галерея комплекса' };
-export const infrastructure = { href: '/#infra', label: 'Инфраструктура комплекса' };
+export const listings = { href: '/apartments#lots', label: 'Подборка апартаментов' };
+export const layouts = { href: '/apartments#plans', label: 'Планировки на сайте' };
+export const calculator = { href: '/investment#calc', label: 'Калькулятор аренды' };
+export const location = { href: '/location', label: 'Карта комплекса' };
+export const gallery = { href: '/complex#gallery', label: 'Галерея комплекса' };
+export const infrastructure = { href: '/complex#infra', label: 'Инфраструктура комплекса' };

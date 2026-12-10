@@ -15,12 +15,8 @@ export type Lead = {
 };
 
 async function append(file: string, lead: Lead): Promise<void> {
-  try {
-    await fs.mkdir(DATA_DIR, { recursive: true });
-    await fs.appendFile(file, JSON.stringify(lead) + '\n', 'utf8');
-  } catch (e) {
-    console.error('lead store failed', file, e, JSON.stringify(lead));
-  }
+  await fs.mkdir(DATA_DIR, { recursive: true, mode: 0o700 });
+  await fs.appendFile(file, JSON.stringify(lead) + '\n', { encoding: 'utf8', mode: 0o600 });
 }
 
 export async function recordLead(lead: Lead): Promise<void> {

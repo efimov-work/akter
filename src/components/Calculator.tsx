@@ -1,9 +1,10 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { CALC } from '@/lib/content';
 import { money, num, years } from '@/lib/format';
-import { setInterest } from '@/lib/interest';
+import { requestHref } from '@/lib/interest';
 
 type Key = keyof typeof CALC;
 
@@ -26,13 +27,13 @@ export default function Calculator() {
 
   const rows = [
     ['Выручка за год', money(revenue)],
-    ['Чистый доход за год', money(net)],
-    ['Чистый доход в месяц', money(net / 12)],
-    ['Срок окупаемости', net > 0 ? years(cost / net) : '']
+    ['Остаток за год до налогов', money(net)],
+    ['Средний остаток в месяц', money(net / 12)],
+    ['Простая окупаемость', net > 0 ? years(cost / net) : '']
   ];
 
-  const ask = () =>
-    setInterest(
+  const request =
+    requestHref(
       `Расчет: ${fields.map((f) => `${f.label.toLowerCase()} ${f.out}`).join(', ')}; доходность ${num(yld, 1)}%`
     );
 
@@ -71,7 +72,7 @@ export default function Calculator() {
               </div>
             ))}
             <p className="note">
-              Параметры по умолчанию условные и не являются гарантией дохода. Стоимость по умолчанию равна средней цене лота по данным ЦИАН.
+              Все начальные числа заданы для примера. Замените их данными выбранного лота. Налоги, финансирование и ремонт учтите отдельно.
             </p>
           </div>
           <div className="result rv r2" aria-live="polite">
@@ -85,9 +86,9 @@ export default function Calculator() {
                 </div>
               ))}
             </dl>
-            <a className="btn" href="#lead" onClick={ask} style={{ marginTop: 28, width: '100%' }}>
+            <Link className="btn" href={request} style={{ marginTop: 28, width: '100%' }}>
               Получить расчет по лоту <span className="arr">→</span>
-            </a>
+            </Link>
           </div>
         </div>
       </div>

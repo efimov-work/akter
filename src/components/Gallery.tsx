@@ -1,11 +1,14 @@
 import { GALLERY } from '@/lib/content';
+import PhotoViewer from './PhotoViewer';
+
+const photos = Object.values(GALLERY);
 
 type Item = { img: string; caption: string; alt: string };
 
 function Ph({ item, n, className, imgStyle }: { item: Item; n: number; className: string; imgStyle?: React.CSSProperties }) {
   return (
     <figure className={`ph ${className}`}>
-      <img src={item.img} alt={item.alt} loading="lazy" decoding="async" style={imgStyle} />
+      <PhotoViewer photos={photos} start={n - 1} label={`Открыть: ${item.caption}`}><img src={item.img} alt={item.alt} loading="lazy" decoding="async" style={imgStyle} /></PhotoViewer>
       <figcaption className="cap">
         {item.caption}
         <span>{String(n).padStart(2, '0')}</span>

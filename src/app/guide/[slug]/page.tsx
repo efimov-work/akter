@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import RouteFrame from '@/components/RouteFrame';
 import { notFound } from 'next/navigation';
 import { articlePath, articles, getArticle, GUIDE_PATH, guideMetadata, guideUrl } from '@/lib/guide';
 import { absolute, siteUrl } from '@/lib/seo';
@@ -51,7 +52,7 @@ export default async function ArticlePage({ params }: PageProps) {
   };
 
   return (
-    <main className="wrap guide-article-main">
+    <RouteFrame className="wrap guide-article-main">
       <nav className="guide-crumbs" aria-label="Путь по сайту">
         <Link href="/">Главная</Link>
         <Link href={GUIDE_PATH}>Гид</Link>
@@ -80,8 +81,12 @@ export default async function ArticlePage({ params }: PageProps) {
           )}
         </header>
         <div className="guide-prose">
-          {article.sections.map((section) => (
-            <section key={section.title}>
+          <nav className="article-contents" aria-label="Содержание статьи">
+            <strong>В этой статье</strong>
+            <ol>{article.sections.map((section, index) => <li key={section.title}><a href={`#part-${index + 1}`}>{section.title}</a></li>)}</ol>
+          </nav>
+          {article.sections.map((section, index) => (
+            <section key={section.title} id={`part-${index + 1}`}>
               <h2 className="disp">{section.title}</h2>
               {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </section>
@@ -102,7 +107,7 @@ export default async function ArticlePage({ params }: PageProps) {
           )}
           <aside className="guide-article-actions" aria-label="Действия">
             {article.action && <Link className="btn ghost" href={article.action.href}>{article.action.label}</Link>}
-            <Link className="btn" href="/#lead">Обсудить апартаменты</Link>
+            <Link className="btn" href="/contacts#lead">Обсудить апартаменты</Link>
           </aside>
         </div>
       </article>
@@ -116,6 +121,6 @@ export default async function ArticlePage({ params }: PageProps) {
         </ul>
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-    </main>
+    </RouteFrame>
   );
 }

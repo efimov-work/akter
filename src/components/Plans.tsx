@@ -1,8 +1,10 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { PLAN_SPECS, PLANS } from '@/lib/content';
-import { setInterest } from '@/lib/interest';
+import { requestHref } from '@/lib/interest';
+import PhotoViewer from './PhotoViewer';
 
 export default function Plans() {
   const [plan, setPlan] = useState(0);
@@ -13,10 +15,9 @@ export default function Plans() {
       <div className="wrap">
         <div className="sec-head">
           <div>
-            <p className="kick rv">Планировки</p>
-            <h2 className="disp h2 rv r2">Апартаменты от 35 до 500 м²</h2>
+            <h2 className="disp h2 rv">Примеры планировок</h2>
           </div>
-          <p className="lead rv r3">Свободная планировка, вид на море из всех апартаментов. На верхних этажах пентхаусы с террасами.</p>
+          <p className="lead rv r3">Схемы помогают сравнить помещения. Фактическую площадь, вид и перепланировки проверьте на осмотре.</p>
         </div>
         <div className="tabs rv" role="tablist" aria-label="Планировки">
           {PLANS.map((p, i) => (
@@ -28,6 +29,16 @@ export default function Plans() {
               role="tab"
               aria-selected={i === plan}
               aria-controls="plan-panel"
+              tabIndex={i === plan ? 0 : -1}
+              onKeyDown={(event) => {
+                const target = event.key === 'Home' ? 0 : event.key === 'End' ? PLANS.length - 1
+                  : event.key === 'ArrowRight' ? (i + 1) % PLANS.length
+                  : event.key === 'ArrowLeft' ? (i - 1 + PLANS.length) % PLANS.length : null;
+                if (target === null) return;
+                event.preventDefault();
+                setPlan(target);
+                document.getElementById(`plan-tab-${target}`)?.focus();
+              }}
               onClick={() => setPlan(i)}
             >
               {p.label}
@@ -36,9 +47,9 @@ export default function Plans() {
         </div>
         <div className="plan rv" id="plan-panel" role="tabpanel" aria-labelledby={`plan-tab-${plan}`}>
           <figure className="plan-img">
-            {PLANS.map((p, i) => (
-              <img key={p.img} src={p.img} alt={p.alt} width={672} height={672} loading="lazy" decoding="async" hidden={i !== plan} />
-            ))}
+            <PhotoViewer photos={PLANS} start={plan} label={`Увеличить: ${cur.label}`}>
+              <img src={cur.img} alt={cur.alt} width={672} height={672} loading="lazy" decoding="async" />
+            </PhotoViewer>
           </figure>
           <div>
             <div className="plan-area num" key={cur.area}>
@@ -57,9 +68,9 @@ export default function Plans() {
                 </div>
               ))}
             </dl>
-            <a className="btn dark" href="#lead" onClick={() => setInterest(`Планировка: ${cur.label}`)} style={{ marginTop: 32 }}>
-              Запросить цену <span className="arr">→</span>
-            </a>
+            <Link className="btn dark" href={requestHref(`Планировка: ${cur.label}`)} style={{ marginTop: 32 }}>
+              Запросить цену <span className="arr" aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </div>

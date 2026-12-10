@@ -73,15 +73,20 @@ export async function POST(req: Request) {
     at: new Date().toISOString()
   };
 
-  await recordLead(lead);
+  try {
+    await recordLead(lead);
+  } catch {
+    console.error('lead store unavailable');
+    return NextResponse.json({ ok: false, error: 'storage_unavailable' }, { status: 503 });
+  }
 
   const delivered = telegramConfigured()
     ? (await sendToOwner(format(lead), { html: true })) !== null
     : false;
 
   if (!delivered) {
-    await recordUndelivered(lead);
-    console.error('lead not delivered to telegram', JSON.stringify({ phone: lead.phone, at: lead.at }));
+    await recordUndelivered(lead).catch(() => console.error('lead delivery journal unavailable'));
+    console.error('lead not delivered to telegram', lead.at);
   }
 
   return NextResponse.json({ ok: true });

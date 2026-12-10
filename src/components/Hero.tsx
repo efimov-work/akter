@@ -1,5 +1,6 @@
+import Link from 'next/link';
 import { asset } from '@/lib/asset';
-import { COMPLEX, HERO_ALT, HERO_STATS, MARQUEE } from '@/lib/content';
+import { COMPLEX, HERO_ALT } from '@/lib/content';
 
 export default function Hero() {
   return (
@@ -27,47 +28,15 @@ export default function Hero() {
               {COMPLEX.locality}, {COMPLEX.street}
             </p>
             <h1 className="disp h1">
-              <span className="ln">
-                <span>Апартаменты</span>
-              </span>
-              <span className="ln">
-                <span>на первой линии</span>
-              </span>
-              <span className="ln">
-                <span>
-                  <em>Черного моря</em>
-                </span>
-              </span>
+              <span className="ln"><span>Актёр Гэлакси</span></span>
+              <span className="ln"><span><em>Апартаменты в Сочи</em></span></span>
             </h1>
-            <p className="lead fade d2" style={{ marginTop: 32 }}>
-              Комплекс класса Deluxe на первой береговой линии с собственным пляжем и апартаментами с террасой.
-            </p>
+            <p className="lead fade d2 hero-summary">Комплекс на Курортном проспекте. Планировки, покупка и расчёт аренды.</p>
             <div className="cta-row fade d3">
-              <a className="btn" href="#calc">
-                Рассчитать доходность <span className="arr">→</span>
-              </a>
-              <a className="btn ghost" href="#plans">
-                Планировки
-              </a>
+              <Link className="btn" href="/apartments">Посмотреть планировки <span className="arr" aria-hidden="true">→</span></Link>
+              <Link className="btn ghost" href="/investment#calc">Рассчитать аренду</Link>
             </div>
           </div>
-        </div>
-        <dl className="hstats fade d4">
-          {HERO_STATS.map((s) => (
-            <div className="hstat" key={s.label}>
-              <dt>{s.value}</dt>
-              <dd>{s.label}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-      <div className="mq" aria-hidden="true">
-        <div className="mq-track">
-          {[...MARQUEE, ...MARQUEE].map((m, i) => (
-            <span className="mq-item" key={i}>
-              {m}
-            </span>
-          ))}
         </div>
       </div>
     </section>

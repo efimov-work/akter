@@ -1,11 +1,12 @@
 import Link from 'next/link';
+import RouteFrame from '@/components/RouteFrame';
 import { articlePath, groups, GUIDE_DESCRIPTION, GUIDE_PATH, GUIDE_TITLE, guideMetadata } from '@/lib/guide';
 
 export const metadata = guideMetadata(GUIDE_PATH, GUIDE_TITLE, GUIDE_DESCRIPTION, undefined, 'website');
 
 export default function GuidePage() {
   return (
-    <main className="wrap">
+    <RouteFrame className="wrap">
       <header className="guide-index-hero">
         <div>
           <h1 className="disp guide-display">{GUIDE_TITLE}</h1>
@@ -41,6 +42,6 @@ export default function GuidePage() {
           </div>
         </section>
       ))}
-    </main>
+    </RouteFrame>
   );
 }

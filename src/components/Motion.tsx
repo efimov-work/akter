@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { num } from '@/lib/format';
 
@@ -16,6 +17,7 @@ function count(el: HTMLElement) {
 }
 
 export default function Motion() {
+  const path = usePathname();
   useEffect(() => {
     const root = document.querySelector<HTMLElement>('.lp');
     if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -75,7 +77,7 @@ export default function Motion() {
       io.disconnect();
       root.classList.remove('ready');
     };
-  }, []);
+  }, [path]);
 
   return null;
 }

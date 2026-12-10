@@ -6,10 +6,9 @@ export default function Infrastructure() {
       <div className="wrap">
         <div className="sec-head">
           <div>
-            <p className="kick rv">Комплекс</p>
-            <h2 className="disp h2 rv r2">Инфраструктура для арендатора</h2>
+            <h2 className="disp h2 rv">Инфраструктура комплекса</h2>
           </div>
-          <p className="lead rv r3">Единое здание каплевидной формы с атриумом под стеклянной кровлей на высоте 100 м.</p>
+          <p className="lead rv r3">Объекты и сервисы, указанные в описании комплекса. График, тарифы и правила доступа уточняйте перед покупкой или заселением.</p>
         </div>
         <ul className="infra">
           {INFRA.map((it, i) => (

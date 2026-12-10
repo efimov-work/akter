@@ -8,9 +8,10 @@ type Props = {
   id?: string;
   className?: string;
   placeholder?: string;
+  invalid?: boolean;
 };
 
-export default function PhoneInput({ value, onChange, id, className, placeholder = '+7 (___) ___-__-__' }: Props) {
+export default function PhoneInput({ value, onChange, id, className, invalid, placeholder = '+7 (___) ___-__-__' }: Props) {
   return (
     <input
       id={id}
@@ -19,6 +20,8 @@ export default function PhoneInput({ value, onChange, id, className, placeholder
       type="tel"
       inputMode="tel"
       autoComplete="tel"
+      aria-invalid={invalid || undefined}
+      aria-describedby={invalid ? "phone-error" : undefined}
       required
       maxLength={20}
       placeholder={placeholder}

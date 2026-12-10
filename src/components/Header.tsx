@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { NAV } from '@/lib/content';
+import { usePathname } from 'next/navigation';
+import { NAVIGATION } from '@/lib/navigation';
 import LogoMark from './LogoMark';
 
 export default function Header() {
+  const path = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const home = path === '/';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -16,26 +19,17 @@ export default function Header() {
   }, []);
 
   return (
-    <header className={`nav${scrolled ? ' sc' : ''}`}>
+    <header className={`nav site-nav${home && !scrolled ? '' : ' sc'}`}>
       <div className="wrap nav-in">
-        <a className="logo" href="#top" aria-label="Актер Гэлакси, в начало страницы">
-          <LogoMark width={45} height={24} />
-          Актер Гэлакси
-        </a>
-        <nav className="links" aria-label="Разделы">
-          {NAV.map((n) => (
-            <a key={n.href} href={n.href}>
-              {n.label}
-            </a>
+        <Link className="logo" href="/" aria-label="Актёр Гэлакси, главная">
+          <LogoMark width={45} height={24} /> Актёр Гэлакси
+        </Link>
+        <nav className="links" aria-label="Основная навигация">
+          {NAVIGATION.map(({ href, label }) => (
+            <Link key={href} href={href} aria-current={path === href ? 'page' : href === '/guide' && path.startsWith('/guide/') ? 'location' : undefined}>{label}</Link>
           ))}
         </nav>
-        <div className="nav-actions">
-          <Link className="btn sm ghost" href="/guide">Гид</Link>
-          <a className="btn sm nav-lead" href="#lead" aria-label="Запросить расчёт">
-            <span className="nav-lead-wide">Запросить расчёт</span>
-            <span className="nav-lead-short" aria-hidden="true">Расчёт</span>
-          </a>
-        </div>
+        <Link className="btn sm site-nav-cta" href="/contacts#lead">Запросить подборку</Link>
       </div>
     </header>
   );

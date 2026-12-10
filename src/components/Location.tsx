@@ -8,9 +8,9 @@ export default function Location() {
         <div className="sec-head">
           <div>
             <p className="kick rv">Расположение</p>
-            <h2 className="disp h2 rv r2">Приморье, центральный Сочи</h2>
+            <h2 className="disp h2 rv r2">Приморье в Хостинском районе</h2>
           </div>
-          <p className="lead rv r3">Курортный проспект, между центром города и Мацестой. Время в пути на автомобиле.</p>
+          <p className="lead rv r3">Курортный проспект между центром Сочи и Мацестой. Время в пути ориентировочное и зависит от маршрута и трафика.</p>
         </div>
         <MapSpots />
         <div className="loc">

@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { COMPLEX, CONTACTS } from '@/lib/content';
 import RequestForm from './RequestForm';
 
@@ -7,10 +8,9 @@ export default function Request() {
       <div className="wrap">
         <div className="formgrid">
           <div>
-            <p className="kick rv">Заявка</p>
-            <h2 className="disp h2 rv r2">Получите расчет по свободным лотам</h2>
+            <h2 className="disp h2 rv">Заявка на подбор</h2>
             <p className="lead rv r3" style={{ marginTop: 24 }}>
-              Подборка апартаментов под бюджет, модель доходности и условия доверительного управления.
+              Укажите телефон. Бюджет и цель покупки помогут уточнить запрос.
             </p>
             <dl className="contacts rv r4">
               {CONTACTS.phone ? (
@@ -38,7 +38,7 @@ export default function Request() {
             </dl>
           </div>
           <div className="rv r2">
-            <RequestForm />
+            <Suspense fallback={<p role="status">Загружаем форму…</p>}><RequestForm /></Suspense>
           </div>
         </div>
       </div>

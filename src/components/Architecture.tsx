@@ -20,7 +20,7 @@ export default function Architecture() {
               ))}
             </dl>
             <div className="devs rv r4">
-              <span>Застройщик</span>
+              <span>Заказчик проекта</span>
               <img src={MR_GROUP_LOGO} alt="MR Group" width={128} height={128} loading="lazy" decoding="async" />
               <span>Архитектура</span>
               <b>SPEECH</b>
