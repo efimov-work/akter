@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 68" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="acterWaveGrad" x1="60" y1="2" x2="60" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#62D1EE" />
+      <stop offset="100%" stop-color="#2499C8" />
+    </linearGradient>
+    <clipPath id="acterWaveClip">
+      <path d="M2 66C10 34 40 7 118 2V66H2Z" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#acterWaveClip)" fill="url(#acterWaveGrad)">
+    <rect x="0" y="2" width="118.5" height="6.2" rx="1" />
+    <rect x="0" y="11.63" width="118.5" height="6.2" rx="1" />
+    <rect x="0" y="21.27" width="118.5" height="6.2" rx="1" />
+    <rect x="0" y="30.9" width="118.5" height="6.2" rx="1" />
+    <rect x="0" y="40.53" width="118.5" height="6.2" rx="1" />
+    <rect x="0" y="50.17" width="118.5" height="6.2" rx="1" />
+    <rect x="0" y="59.8" width="118.5" height="6.2" rx="1" />
+  </g>
+</svg>
