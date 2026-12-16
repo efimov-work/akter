@@ -1,76 +1,144 @@
 'use client';
 
+import { ArrowUpRight, Check } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import { LOTS } from '@/lib/content';
 import { requestHref } from '@/lib/interest';
-import PhotoViewer from './PhotoViewer';
+import ImageGallery from './ImageGallery';
+import styles from './Lots.module.css';
 
-type Lot = (typeof LOTS)[number];
+type CategoryFilter = 'all' | 'penthouse' | 'terrace' | 'apartment';
 
-function LotCard({ lot, featured }: { lot: Lot; featured?: boolean }) {
-  const [cur, setCur] = useState(0);
-  const name = `${lot.title}, ${lot.area} м²`;
+const FILTERS: { id: CategoryFilter; label: string }[] = [
+  { id: 'all', label: 'Все лоты' },
+  { id: 'penthouse', label: 'Пентхаус' },
+  { id: 'terrace', label: 'С террасой' },
+  { id: 'apartment', label: 'С ремонтом' }
+];
+
+function LotCard({ lot }: { lot: (typeof LOTS)[number] }) {
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const url = requestHref(`Лот: ${lot.title}, ${lot.area} м², ${lot.price} млн ₽`);
+
+  const images = lot.photos.map((photo) => ({
+    src: photo.img,
+    alt: photo.alt,
+    label: `${lot.title} (${lot.area} м²)`,
+    detail: `${lot.floor}, ${lot.rooms}. Ориентир стоимости: ${lot.price} млн ₽.`,
+    requestUrl: url
+  }));
 
   return (
-    <article className={`lot rv${featured ? ' lot-day' : ''}`}>
-      <div className="lot-ph">
-        <PhotoViewer photos={lot.photos} start={cur} label={`Открыть фото: ${lot.title}`}>
-          <img src={lot.photos[cur].img} alt={lot.photos[cur].alt} width={1000} height={667} loading="lazy" decoding="async" />
-        </PhotoViewer>
-        <div className="lot-thumbs" role="group" aria-label={`Фото: ${name}`}>
-          {lot.photos.map((p, i) => (
-            <button type="button" key={p.thumb} className={i === cur ? 'on' : ''} onClick={() => setCur(i)} aria-label={p.alt} aria-pressed={i === cur}>
-              <img src={p.thumb} alt="" width={360} height={240} loading="lazy" decoding="async" />
+    <article id={lot.id} className={styles.card}>
+      <div className={styles.mediaCol}>
+        <ImageGallery
+          title={`${lot.title}, ${lot.area} м²`}
+          images={images}
+          selectedIndex={photoIndex}
+          onSelect={setPhotoIndex}
+          className={styles.mainList}
+          thumbnailClassName={styles.mainTrigger}
+          thumbnailWidth={900}
+          thumbnailHeight={600}
+          actionLabel="Запросить условия"
+        />
+
+        <div className={styles.thumbs} role="group" aria-label={`Фотографии: ${lot.title}`}>
+          {lot.photos.map((photo, i) => (
+            <button
+              key={photo.img}
+              type="button"
+              className={styles.thumb}
+              aria-label={`Показать фото ${i + 1}: ${photo.alt}`}
+              aria-pressed={photoIndex === i}
+              onClick={() => setPhotoIndex(i)}
+            >
+              <img src={photo.thumb} alt="" width={120} height={80} loading="lazy" />
             </button>
           ))}
         </div>
       </div>
-      <div className="lot-body">
-        <h3 className="disp lot-title">{lot.title}</h3>
-        <dl className="lot-spec">
+
+      <div className={styles.bodyCol}>
+        <div className={styles.priceRow}>
+          <strong className={styles.price}>{lot.price} млн ₽</strong>
+          <span className={styles.floorBadge}>{lot.floor}</span>
+        </div>
+
+        <h3 className={styles.lotTitle}>{lot.title}</h3>
+
+        <dl className={styles.specs}>
           <div>
             <dt>Площадь</dt>
-            <dd>{lot.area} м²</dd>
+            <dd>{lot.area} м²</dd>
           </div>
           <div>
-            <dt>Этаж</dt>
-            <dd>{lot.floor}</dd>
-          </div>
-          <div>
-            <dt>Планировка</dt>
+            <dt>Формат</dt>
             <dd>{lot.rooms}</dd>
           </div>
         </dl>
-        <p className="lot-text">{lot.text}</p>
-        <ul className="lot-tags">
-          {lot.tags.map((t) => (
-            <li key={t}>{t}</li>
+
+        <p className={styles.text}>{lot.text}</p>
+
+        <ul className={styles.tags}>
+          {lot.tags.map((tag) => (
+            <li key={tag}>
+              <Check size={14} strokeWidth={2} aria-hidden />
+              <span>{tag}</span>
+            </li>
           ))}
         </ul>
-        <Link className="btn" href={requestHref(`Пример лота: ${name}`)}>
-          Запросить похожий лот <span className="arr" aria-hidden="true">→</span>
-        </Link>
+
+        <div className={styles.footer}>
+          <Link className={styles.cta} href={url}>
+            Запросить условия <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden />
+          </Link>
+        </div>
       </div>
     </article>
   );
 }
 
-export default function Lots() {
-  const [day, ...rest] = LOTS;
+export default function Lots({ compact = false }: { compact?: boolean }) {
+  const [filter, setFilter] = useState<CategoryFilter>('all');
+
+  const visibleLots = filter === 'all' ? LOTS : LOTS.filter((lot) => lot.category === filter);
+
   return (
-    <section className="sec" id="lots">
-      <div className="wrap">
-        <div className="sec-head">
+    <section id="lots" className={styles.section} aria-labelledby="lots-heading">
+      <div className={styles.wrap}>
+        <div className={styles.head}>
           <div>
-            <h2 className="disp h2 rv">Примеры апартаментов</h2>
+            <h2 id="lots-heading">Избранные лоты в комплексе</h2>
+            <p className={styles.sub}>
+              Актуальные предложения с прямыми видами на Чёрное море: от готовых видовых апартаментов до пентхауса с террасой и джакузи.
+            </p>
           </div>
-          <p className="lead rv r3">Фотографии и характеристики из подборки. Актуальность, комплектацию и цену подтверждают по конкретному лоту.</p>
+          {compact && (
+            <Link className={styles.allLink} href="/apartments">
+              Все лоты и планировки <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden />
+            </Link>
+          )}
         </div>
-        <LotCard lot={day} featured />
-        <div className="lots">
-          {rest.map((l) => (
-            <LotCard lot={l} key={l.id} />
+
+        <div className={styles.filterRow} role="group" aria-label="Фильтр лотов">
+          {FILTERS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={styles.filterBtn}
+              aria-pressed={filter === item.id}
+              onClick={() => setFilter(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
+        <div className={styles.list}>
+          {visibleLots.map((lot) => (
+            <LotCard key={lot.id} lot={lot} />
           ))}
         </div>
       </div>

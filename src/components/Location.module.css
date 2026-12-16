@@ -1,0 +1,281 @@
+.section {
+  background: #0B141D;
+  color: #F1F5F8;
+  padding: clamp(44px, 6vw, 84px) clamp(16px, 3.5vw, 44px);
+}
+
+.wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: start;
+}
+
+.mapCol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.aerialBox {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(196, 219, 236, 0.2);
+  background: #12212F;
+  aspect-ratio: 16 / 9;
+}
+
+.aerialBox img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aerialShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 20, 29, 0.14) 0%, rgba(11, 20, 29, 0.1) 50%, rgba(11, 20, 29, 0.72) 100%);
+  pointer-events: none;
+}
+
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  min-height: 34px;
+  border-radius: 3px;
+  border: 1px solid rgba(196, 219, 236, 0.28);
+  background: rgba(11, 20, 29, 0.86);
+  color: #F1F5F8;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.pinLeft {
+  transform: translate(-88%, -50%);
+}
+
+.pinDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6FA8C3;
+  flex-shrink: 0;
+}
+
+.pinMain .pinDot {
+  background: #DFCBB0;
+}
+
+.pin:hover,
+.pinActive {
+  border-color: #DFCBB0;
+  background: #12212F;
+  z-index: 3;
+}
+
+.pinActive {
+  box-shadow: 0 0 0 2px rgba(223, 203, 176, 0.3);
+}
+
+.spotBanner {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  right: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 16px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: rgba(11, 20, 29, 0.86);
+  border: 1px solid rgba(196, 219, 236, 0.18);
+  backdrop-filter: blur(10px);
+}
+
+.spotBanner strong {
+  font-size: 0.94rem;
+  color: #DFCBB0;
+  font-weight: 500;
+}
+
+.spotBanner span {
+  font-size: 0.86rem;
+  color: #CFDCE7;
+}
+
+.dirStrip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dirItem {
+  padding: 11px 12px;
+  border-radius: 4px;
+  background: rgba(18, 33, 47, 0.72);
+  border: 1px solid rgba(196, 219, 236, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dirItem svg {
+  color: #6FA8C3;
+  margin-bottom: 4px;
+}
+
+.dirItem span {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #F1F5F8;
+}
+
+.dirItem small {
+  font-size: 0.78rem;
+  color: #B4C4D2;
+}
+
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.infoCol h2 {
+  margin: 0;
+  font-family: var(--fd);
+  font-weight: 400;
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  line-height: 1.15;
+  color: #F1F5F8;
+}
+
+.lead {
+  margin: 0;
+  color: #B4C4D2;
+  font-size: 0.96rem;
+  line-height: 1.62;
+}
+
+.distances {
+  margin: 4px 0;
+  border-top: 1px solid rgba(196, 219, 236, 0.16);
+}
+
+.distances > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(196, 219, 236, 0.16);
+  font-size: 0.95rem;
+}
+
+.distances dt {
+  color: #B4C4D2;
+}
+
+.distances dd {
+  margin: 0;
+  font-family: var(--fd);
+  font-size: 1.1rem;
+  color: #DFCBB0;
+  font-variant-numeric: tabular-nums;
+}
+
+.nearby span {
+  display: block;
+  font-size: 0.84rem;
+  color: #6FA8C3;
+  margin-bottom: 4px;
+}
+
+.nearby p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #CFDCE7;
+  line-height: 1.55;
+}
+
+.mapActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.mapBtn,
+.mapBtnGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 3px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.mapBtn {
+  background: #DFCBB0;
+  color: #0B141D;
+}
+
+.mapBtn:hover {
+  background: #EADBC6;
+  color: #0B141D;
+}
+
+.mapBtnGhost {
+  border: 1px solid rgba(196, 219, 236, 0.28);
+  color: #F1F5F8;
+  background: rgba(18, 33, 47, 0.55);
+}
+
+.mapBtnGhost:hover {
+  border-color: #DFCBB0;
+  color: #DFCBB0;
+}
+
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .pinTag {
+    display: none;
+  }
+  .pin {
+    min-height: 28px;
+    padding: 6px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .dirStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

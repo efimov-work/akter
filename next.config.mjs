@@ -17,7 +17,7 @@ const server = {
     return [
       {
         source: '/assets/:path*',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, must-revalidate' }]
       },
       {
         source: '/:path*',
@@ -40,6 +40,7 @@ const staticExport = {
 };
 
 const nextConfig = {
+    env: { NEXT_PUBLIC_STATIC_EXPORT: STATIC_EXPORT ? '1' : '0' },
   reactStrictMode: true,
   poweredByHeader: false,
   ...(STATIC_EXPORT ? staticExport : server)

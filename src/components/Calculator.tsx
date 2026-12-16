@@ -1,94 +1,132 @@
 'use client';
 
+import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import { CALC } from '@/lib/content';
 import { money, num, years } from '@/lib/format';
 import { requestHref } from '@/lib/interest';
+import styles from './Calculator.module.css';
 
-type Key = keyof typeof CALC;
+const PRESETS = [
+  { id: '110', label: '110 м², 82 млн ₽', price: 82, adr: 28000, occ: 60 },
+  { id: '286', label: '286 м², 230 млн ₽', price: 230, adr: 72000, occ: 55 },
+  { id: '300', label: '300 м², 200 млн ₽', price: 200, adr: 65000, occ: 56 }
+] as const;
 
-const pct = (k: Key, v: number) => `${(((v - CALC[k].min) / (CALC[k].max - CALC[k].min)) * 100).toFixed(1)}%`;
+type SliderProps = {
+  id: string;
+  label: string;
+  value: number;
+  text: string;
+  min: number;
+  max: number;
+  step: number;
+  onChange: (value: number) => void;
+};
+
+function Slider({ id, label, value, text, min, max, step, onChange }: SliderProps) {
+  return (
+    <label className={styles.slider} htmlFor={id}>
+      <span className={styles.sliderRow}>
+        <span>{label}</span>
+        <strong>{text}</strong>
+      </span>
+      <input
+        id={id}
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        aria-valuetext={text}
+        onChange={(e) => onChange(Number(e.target.value))}
+      />
+    </label>
+  );
+}
 
 export default function Calculator() {
-  const [v, setV] = useState({ price: CALC.price.value, adr: CALC.adr.value, occ: CALC.occ.value, fee: CALC.fee.value });
+  const [price, setPrice] = useState(CALC.price.value);
+  const [adr, setAdr] = useState(CALC.adr.value);
+  const [occ, setOcc] = useState(CALC.occ.value);
+  const [fee, setFee] = useState(CALC.fee.value);
 
-  const revenue = (v.adr * 365 * v.occ) / 100;
-  const net = revenue * (1 - v.fee / 100);
-  const cost = v.price * 1e6;
-  const yld = (net / cost) * 100;
+  const gross = Math.round(adr * 365 * (occ / 100));
+  const net = Math.round(gross * (1 - fee / 100));
+  const monthly = Math.round(net / 12);
+  const yieldPct = ((net / (price * 1e6)) * 100).toFixed(1).replace('.', ',');
+  const payback = years(price * 1e6 / Math.max(net, 1));
 
-  const fields: { key: Key; id: string; label: string; out: string }[] = [
-    { key: 'price', id: 'c-price', label: 'Стоимость апартамента', out: `${num(v.price, 1)} млн ₽` },
-    { key: 'adr', id: 'c-adr', label: 'Средняя ставка за сутки', out: `${num(v.adr)} ₽` },
-    { key: 'occ', id: 'c-occ', label: 'Загрузка за год', out: `${v.occ}%` },
-    { key: 'fee', id: 'c-fee', label: 'Расходы и вознаграждение УК', out: `${v.fee}% выручки` }
-  ];
-
-  const rows = [
-    ['Выручка за год', money(revenue)],
-    ['Остаток за год до налогов', money(net)],
-    ['Средний остаток в месяц', money(net / 12)],
-    ['Простая окупаемость', net > 0 ? years(cost / net) : '']
-  ];
-
-  const request =
-    requestHref(
-      `Расчет: ${fields.map((f) => `${f.label.toLowerCase()} ${f.out}`).join(', ')}; доходность ${num(yld, 1)}%`
-    );
+  const priceText = `${String(price).replace('.', ',')} млн ₽`;
+  const adrText = `${num(adr)} ₽`;
 
   return (
-    <section className="sec light" id="calc">
-      <div className="wrap">
-        <div className="sec-head">
+    <section id="calc" className={styles.section} aria-labelledby="calc-heading">
+      <div className={styles.wrap}>
+        <div className={styles.head}>
           <div>
-            <p className="kick rv">Модель доходности</p>
-            <h2 className="disp h2 rv r2">Рассчитайте доход от посуточной аренды</h2>
-          </div>
-          <p className="lead rv r3">Двигайте параметры, расчет обновляется сразу. Точную модель по конкретному лоту готовит менеджер.</p>
-        </div>
-        <div className="calc">
-          <div className="rv">
-            {fields.map((f) => (
-              <div className="field" key={f.key}>
-                <div className="field-top">
-                  <label htmlFor={f.id}>{f.label}</label>
-                  <output className="num" htmlFor={f.id}>
-                    {f.out}
-                  </output>
-                </div>
-                <input
-                  id={f.id}
-                  className="rng"
-                  type="range"
-                  min={CALC[f.key].min}
-                  max={CALC[f.key].max}
-                  step={CALC[f.key].step}
-                  value={v[f.key]}
-                  aria-valuetext={f.out}
-                  onChange={(e) => setV((s) => ({ ...s, [f.key]: Number(e.target.value) }))}
-                  style={{ ['--p' as string]: pct(f.key, v[f.key]) }}
-                />
-              </div>
-            ))}
-            <p className="note">
-              Все начальные числа заданы для примера. Замените их данными выбранного лота. Налоги, финансирование и ремонт учтите отдельно.
+            <h2 id="calc-heading">Калькулятор аренды и доходности</h2>
+            <p className={styles.sub}>
+              Оцените сценарную экономику апартамента на первой линии с учётом суточной ставки, годовой загрузки и комиссии управления.
             </p>
           </div>
-          <div className="result rv r2" aria-live="polite">
-            <div className="res-cap">Доходность годовых</div>
-            <div className="res-big">{num(yld, 1)}%</div>
-            <dl className="res-list">
-              {rows.map(([k, val]) => (
-                <div className="res-row" key={k}>
-                  <dt>{k}</dt>
-                  <dd>{val}</dd>
-                </div>
-              ))}
-            </dl>
-            <Link className="btn" href={request} style={{ marginTop: 28, width: '100%' }}>
-              Получить расчет по лоту <span className="arr">→</span>
-            </Link>
+          <div className={styles.presets} role="group" aria-label="Сценарии по реальным лотам">
+            {PRESETS.map((preset) => (
+              <button
+                key={preset.id}
+                type="button"
+                className={styles.presetBtn}
+                aria-pressed={price === preset.price && adr === preset.adr}
+                onClick={() => {
+                  setPrice(preset.price);
+                  setAdr(preset.adr);
+                  setOcc(preset.occ);
+                }}
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className={styles.grid}>
+          <div className={styles.controls}>
+            <Slider id="calc-price" label="Стоимость апартамента" value={price} text={priceText} min={CALC.price.min} max={CALC.price.max} step={CALC.price.step} onChange={setPrice} />
+            <Slider id="calc-adr" label="Средняя ставка за сутки" value={adr} text={adrText} min={CALC.adr.min} max={CALC.adr.max} step={CALC.adr.step} onChange={setAdr} />
+            <Slider id="calc-occ" label="Среднегодовая загрузка" value={occ} text={`${occ}%`} min={CALC.occ.min} max={CALC.occ.max} step={CALC.occ.step} onChange={setOcc} />
+            <Slider id="calc-fee" label="Управление и эксплуатация" value={fee} text={`${fee}% выручки`} min={CALC.fee.min} max={CALC.fee.max} step={CALC.fee.step} onChange={setFee} />
+            <p className={styles.note}>
+              Сценарный расчёт не включает налог с дохода, страховку и индивидуальную ипотечную ставку.
+            </p>
+          </div>
+
+          <div className={styles.result} aria-live="polite">
+            <div className={styles.mainMetric}>
+              <span>Чистый доход в год</span>
+              <strong>{money(net)}</strong>
+            </div>
+
+            <div className={styles.subMetrics}>
+              <div>
+                <span>В месяц в среднем</span>
+                <strong>{num(Math.round(monthly / 1000) * 1000)} ₽</strong>
+              </div>
+              <div>
+                <span>Арендная доходность</span>
+                <strong className={styles.accentValue}>{yieldPct}% годовых</strong>
+              </div>
+            </div>
+
+            <div className={styles.footer}>
+              <span>Простая окупаемость арендой: {payback}</span>
+              <Link
+                className={styles.cta}
+                href={requestHref(`Калькулятор аренды: ${priceText}, ставка ${adrText}/сут, загрузка ${occ}%`)}
+              >
+                Обсудить расчёт <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden />
+              </Link>
+            </div>
           </div>
         </div>
       </div>

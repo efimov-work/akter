@@ -3,14 +3,14 @@ import { ARCH_PHOTOS, COMPLEX, CONTACTS, GALLERY, HERO_ALT, INFRA, LOCATION_PHOT
 
 export const DEFAULT_SITE_URL = 'http://localhost:3000';
 
-export const SITE_NAME = 'Актер Гэлакси';
+export const SITE_NAME = 'Актёр Гэлакси';
 
 export const YANDEX_VERIFICATION = process.env.YANDEX_VERIFICATION || undefined;
 export const GOOGLE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION || undefined;
 
 export const NOINDEX = process.env.SITE_NOINDEX === '1' || siteOrigin() === DEFAULT_SITE_URL;
 
-export const TITLE = 'Апартаменты «Актер Гэлакси» в Сочи у моря для инвестиций';
+export const TITLE = 'Апартаменты «Актёр Гэлакси» на первой линии моря в Сочи';
 export const DESCRIPTION =
   'Апартаменты «Актёр Гэлакси» на Курортном проспекте, 105. Планировки, фотографии комплекса, карта района, порядок покупки и калькулятор аренды.';
 
@@ -66,7 +66,7 @@ export function pageImages(): { url: string; caption: string }[] {
     { img: asset('/assets/hero.webp'), alt: HERO_ALT },
     ...Object.values(ARCH_PHOTOS),
     LOCATION_PHOTO,
-    ...Object.values(GALLERY),
+    ...GALLERY,
     ...LOTS.flatMap((l) => l.photos),
     ...PLANS
   ].map((p) => ({ url: absolute(p.img), caption: p.alt }));

@@ -6,7 +6,7 @@ export const dynamic = 'force-static';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Апартаменты «Актер Гэлакси» в Сочи',
+    name: 'Апартаменты «Актер Гэлакси» в Сочи',
     short_name: SITE_NAME,
     description: DESCRIPTION,
     lang: 'ru',

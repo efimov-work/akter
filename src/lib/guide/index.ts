@@ -8,15 +8,15 @@ import { neighborhood } from './neighborhood';
 import type { GuideArticle, GuideImage } from './types';
 
 export const GUIDE_PATH = '/guide';
-export const GUIDE_TITLE = 'Гид по «Актёр Гэлакси»';
-export const GUIDE_DESCRIPTION = 'Апартаменты в Сочи на Курортном проспекте. Как выбрать лот, проверить документы, оценить локацию и посчитать расходы на аренду.';
+export const GUIDE_TITLE = 'Гид по «Актёр Гэлакси»';
+export const GUIDE_DESCRIPTION = 'Апартаменты в Сочи на Курортном проспекте. Как выбрать лот, проверить документы, оценить локацию и посчитать расходы на аренду.';
 
 export const groups = [
   { id: 'pokupka', title: 'Покупка', articles: buying },
-  { id: 'formaty', title: 'Форматы и планировки', articles: formats },
-  { id: 'kompleks', title: 'Комплекс и инфраструктура', articles: complex },
-  { id: 'lokatsiya', title: 'Адрес и окружение', articles: neighborhood },
-  { id: 'arenda', title: 'Аренда и инвестиции', articles: investment }
+  { id: 'formaty', title: 'Форматы и планировки', articles: formats },
+  { id: 'kompleks', title: 'Комплекс и инфраструктура', articles: complex },
+  { id: 'lokatsiya', title: 'Адрес и окружение', articles: neighborhood },
+  { id: 'arenda', title: 'Аренда и инвестиции', articles: investment }
 ];
 
 export const articles = groups.flatMap((group) => group.articles);

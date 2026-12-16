@@ -1,76 +1,97 @@
 'use client';
 
+import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import { PLAN_SPECS, PLANS } from '@/lib/content';
 import { requestHref } from '@/lib/interest';
-import PhotoViewer from './PhotoViewer';
+import ImageGallery from './ImageGallery';
+import styles from './Plans.module.css';
 
-export default function Plans() {
-  const [plan, setPlan] = useState(0);
-  const cur = PLANS[plan];
+export default function Plans({ compact = false }: { compact?: boolean }) {
+  const [index, setIndex] = useState(0);
+  const current = PLANS[index];
+
+  const images = PLANS.map((plan) => ({
+    src: plan.img,
+    alt: plan.alt,
+    label: `${plan.type}, ${plan.area} м²`,
+    detail: `${plan.roomsDetail} ${plan.priceHint}.`,
+    requestUrl: requestHref(`Планировка: ${plan.type}, ${plan.area} м²`)
+  }));
 
   return (
-    <section className="sec light" id="plans">
-      <div className="wrap">
-        <div className="sec-head">
+    <section id="plans" className={styles.section} aria-labelledby="plans-heading">
+      <div className={styles.wrap}>
+        <div className={styles.head}>
           <div>
-            <h2 className="disp h2 rv">Примеры планировок</h2>
+            <h2 id="plans-heading">Планировки апартаментов</h2>
+            <p className={styles.sub}>
+              Четыре типовые планировки с выходом на видовые террасы. Нажмите на схему, чтобы открыть её в полном размере.
+            </p>
           </div>
-          <p className="lead rv r3">Схемы помогают сравнить помещения. Фактическую площадь, вид и перепланировки проверьте на осмотре.</p>
+          {compact && (
+            <Link className={styles.allLink} href="/apartments">
+              Каталог и реальные лоты <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden />
+            </Link>
+          )}
         </div>
-        <div className="tabs rv" role="tablist" aria-label="Планировки">
-          {PLANS.map((p, i) => (
-            <button
-              type="button"
-              key={p.label}
-              id={`plan-tab-${i}`}
-              className={i === plan ? 'tab on' : 'tab'}
-              role="tab"
-              aria-selected={i === plan}
-              aria-controls="plan-panel"
-              tabIndex={i === plan ? 0 : -1}
-              onKeyDown={(event) => {
-                const target = event.key === 'Home' ? 0 : event.key === 'End' ? PLANS.length - 1
-                  : event.key === 'ArrowRight' ? (i + 1) % PLANS.length
-                  : event.key === 'ArrowLeft' ? (i - 1 + PLANS.length) % PLANS.length : null;
-                if (target === null) return;
-                event.preventDefault();
-                setPlan(target);
-                document.getElementById(`plan-tab-${target}`)?.focus();
-              }}
-              onClick={() => setPlan(i)}
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
-        <div className="plan rv" id="plan-panel" role="tabpanel" aria-labelledby={`plan-tab-${plan}`}>
-          <figure className="plan-img">
-            <PhotoViewer photos={PLANS} start={plan} label={`Увеличить: ${cur.label}`}>
-              <img src={cur.img} alt={cur.alt} width={672} height={672} loading="lazy" decoding="async" />
-            </PhotoViewer>
-          </figure>
-          <div>
-            <div className="plan-area num" key={cur.area}>
-              {cur.area}
-              <small>м²</small>
+
+        <div className={styles.board}>
+          <div className={styles.info}>
+            <div className={styles.tabs} role="group" aria-label="Выбрать планировку">
+              {PLANS.map((plan, i) => (
+                <button
+                  key={plan.id}
+                  type="button"
+                  className={styles.tab}
+                  aria-pressed={index === i}
+                  onClick={() => setIndex(i)}
+                >
+                  {plan.short}
+                </button>
+              ))}
             </div>
-            <dl className="spec" key={`spec-${cur.area}`}>
-              <div className="spec-row">
-                <dt>Тип</dt>
-                <dd>{cur.type}</dd>
-              </div>
-              {PLAN_SPECS.map(([k, v]) => (
-                <div className="spec-row" key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
+
+            <div className={styles.areaBlock} aria-live="polite">
+              <strong key={current.area} className={styles.areaValue}>
+                {current.area} м²
+              </strong>
+              <span className={styles.areaSub}>{current.type}</span>
+              <span className={styles.priceHint}>{current.priceHint}</span>
+            </div>
+
+            <p className={styles.desc}>{current.roomsDetail}</p>
+
+            <dl className={styles.specs}>
+              {PLAN_SPECS.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
                 </div>
               ))}
             </dl>
-            <Link className="btn dark" href={requestHref(`Планировка: ${cur.label}`)} style={{ marginTop: 32 }}>
-              Запросить цену <span className="arr" aria-hidden="true">→</span>
-            </Link>
+
+            <div className={styles.actions}>
+              <Link className={styles.primaryBtn} href={images[index].requestUrl}>
+                Запросить наличие <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden />
+              </Link>
+            </div>
+          </div>
+
+          <div className={styles.blueprintCol}>
+            <ImageGallery
+              title={`${current.type}, ${current.area} м²`}
+              images={images}
+              selectedIndex={index}
+              onSelect={setIndex}
+              className={styles.sheetList}
+              thumbnailClassName={styles.sheet}
+              thumbnailWidth={672}
+              thumbnailHeight={672}
+              actionLabel="Запросить наличие"
+              isPlan
+            />
           </div>
         </div>
       </div>

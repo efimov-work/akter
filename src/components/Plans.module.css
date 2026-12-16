@@ -1,0 +1,243 @@
+.section {
+  background: #EEF2F5;
+  color: #0F1D29;
+  padding: clamp(32px, 3.8vw, 52px) clamp(16px, 3.5vw, 44px);
+}
+
+.wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+}
+
+.head h2 {
+  margin: 0;
+  font-family: var(--fd);
+  font-weight: 400;
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: #0F1D29;
+}
+
+.sub {
+  margin: 6px 0 0;
+  max-width: 58ch;
+  color: #475866;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.allLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: #0F1D29;
+  font-size: 0.94rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.allLink:hover {
+  color: #2B536D;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(20px, 3.6vw, 48px);
+  align-items: center;
+  margin-top: 20px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tab {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid rgba(15, 29, 41, 0.16);
+  border-radius: 3px;
+  background: #FFFFFF;
+  color: #364754;
+  font: inherit;
+  font-size: 0.93rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.tab:hover {
+  border-color: #0F1D29;
+  color: #0F1D29;
+}
+
+.tab[aria-pressed='true'] {
+  background: #0F1D29;
+  border-color: #0F1D29;
+  color: #F1F5F8;
+}
+
+.areaBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.areaValue {
+  font-family: var(--fd);
+  font-weight: 400;
+  font-size: clamp(2.15rem, 3.8vw, 3.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: #0F1D29;
+  font-variant-numeric: tabular-nums;
+}
+
+.areaSub {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: #0F1D29;
+}
+
+.priceHint {
+  font-size: 0.92rem;
+  color: #36576E;
+  font-weight: 500;
+}
+
+.desc {
+  margin: 0;
+  color: #364754;
+  font-size: 0.95rem;
+  line-height: 1.62;
+  max-width: 48ch;
+}
+
+.specs {
+  margin: 0;
+  border-top: 1px solid rgba(15, 29, 41, 0.14);
+}
+
+.specs > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(15, 29, 41, 0.14);
+  font-size: 0.9rem;
+}
+
+.specs dt {
+  color: #475866;
+}
+
+.specs dd {
+  margin: 0;
+  text-align: right;
+  color: #0F1D29;
+  font-weight: 500;
+}
+
+.actions {
+  padding-top: 4px;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 3px;
+  background: #0F1D29;
+  color: #F1F5F8;
+  font-size: 0.94rem;
+  font-weight: 500;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.primaryBtn:hover {
+  background: #1C3245;
+  color: #FFFFFF;
+}
+
+.blueprintCol {
+  min-width: 0;
+}
+
+.sheetList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sheet {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(290px, 48vh, 450px);
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 29, 41, 0.1);
+  border-radius: 4px;
+  padding: 18px;
+  cursor: zoom-in;
+  overflow: hidden;
+  box-shadow: 0 18px 44px -28px rgba(11, 20, 29, 0.24);
+}
+
+.sheet img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .primaryBtn:active {
+    transform: scale(0.98);
+  }
+  .areaValue,
+  .sheet img {
+    animation: plan-appear 340ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes plan-appear {
+  from {
+    opacity: 0.45;
+    transform: translateY(5px);
+  }
+}
+
+@media (max-width: 900px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 440px) {
+  .tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

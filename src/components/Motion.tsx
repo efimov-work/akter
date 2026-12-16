@@ -2,82 +2,108 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
-import { num } from '@/lib/format';
 
-function count(el: HTMLElement) {
-  const end = Number(el.dataset.count);
-  const digits = Number(el.dataset.digits) || 0;
-  const t0 = performance.now();
-  const step = (t: number) => {
-    const k = Math.min(1, (t - t0) / 2200);
-    el.textContent = num(end * (1 - Math.pow(1 - k, 4)), digits);
-    if (k < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
+const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+const REVEAL_SELECTORS = [
+  'main > section:not(#top)',
+  'main > div > section',
+  'main figure',
+  'main article',
+  'main form'
+].join(', ');
 
 export default function Motion() {
-  const path = usePathname();
+  const pathname = usePathname();
+
   useEffect(() => {
-    const root = document.querySelector<HTMLElement>('.lp');
-    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const progress = document.getElementById('scroll-progress');
+    let raf = 0;
+
+    const updateProgress = () => {
+      raf = 0;
+      if (!progress) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      progress.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+
+    const scheduleProgress = () => {
+      if (!raf) raf = requestAnimationFrame(updateProgress);
+    };
+
+    window.addEventListener('scroll', scheduleProgress, { passive: true });
+    window.addEventListener('resize', scheduleProgress, { passive: true });
+    updateProgress();
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return () => {
+        cancelAnimationFrame(raf);
+        window.removeEventListener('scroll', scheduleProgress);
+        window.removeEventListener('resize', scheduleProgress);
+      };
+    }
 
     const vh = window.innerHeight;
-    const below = (el: Element) => el.getBoundingClientRect().top >= vh;
+    const animations: Animation[] = [];
+    const seen = new Set<Element>();
+    const waiting = new Map<Element, () => void>();
 
-    const waiting = new Map<Element, (() => void)[]>();
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          io.unobserve(e.target);
-          waiting.get(e.target)?.forEach((fn) => fn());
-          waiting.delete(e.target);
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          const trigger = waiting.get(entry.target);
+          if (trigger) {
+            trigger();
+            waiting.delete(entry.target);
+          }
         });
       },
-      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' }
+      { threshold: 0.01, rootMargin: '120px 0px 120px 0px' }
     );
-    const wait = (target: Element, fn: () => void) => {
-      const list = waiting.get(target);
-      if (list) list.push(fn);
-      else {
-        waiting.set(target, [fn]);
-        io.observe(target);
-      }
-    };
 
-    root.querySelectorAll<HTMLElement>('.rv').forEach((el) => {
-      const target = el.hasAttribute('data-by-parent') ? el.parentElement! : el;
-      if (below(target)) wait(target, () => el.classList.add('in'));
-      else el.classList.add('in');
-    });
-    root.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
-      if (!below(el)) return;
-      el.textContent = num(0, Number(el.dataset.digits) || 0);
-      wait(el, () => count(el));
-    });
-    root.classList.add('ready');
+    const candidates = Array.from(document.querySelectorAll<HTMLElement>(REVEAL_SELECTORS));
 
-    const html = document.documentElement;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const y = window.scrollY;
-      if (y < 1400) html.style.setProperty('--sy', String(Math.round(y)));
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    update();
+    candidates.forEach((el) => {
+      if (seen.has(el) || el.closest('header') || el.closest('dialog')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.height === 0 || rect.top < vh * 1.05 || window.location.hash) return;
+      seen.add(el);
+
+      const parent = el.parentElement;
+      const siblings = parent ? Array.from(parent.children).filter((child) => child.tagName === el.tagName) : [];
+      const siblingIndex = siblings.length > 1 ? siblings.indexOf(el) : 0;
+      const delay = Math.min(Math.max(siblingIndex, 0), 3) * 55;
+
+      const anim = el.animate(
+        [
+          { opacity: 0.35, transform: 'translateY(14px)' },
+          { opacity: 1, transform: 'none' }
+        ],
+        {
+          duration: 540,
+          delay,
+          easing: EASE,
+          fill: 'backwards'
+        }
+      );
+      anim.pause();
+      animations.push(anim);
+      waiting.set(el, () => anim.play());
+      io.observe(el);
+    });
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scroll', scheduleProgress);
+      window.removeEventListener('resize', scheduleProgress);
       io.disconnect();
-      root.classList.remove('ready');
+      waiting.clear();
+      animations.forEach((anim) => anim.cancel());
     };
-  }, [path]);
+  }, [pathname]);
 
-  return null;
+  return <div id="scroll-progress" className="progress" aria-hidden="true" />;
 }

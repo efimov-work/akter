@@ -7,7 +7,6 @@ import Header from '@/components/Header';
 import Motion from '@/components/Motion';
 import { DESCRIPTION, GOOGLE_VERIFICATION, KEYWORDS, NOINDEX, SITE_NAME, siteOrigin, siteUrl, TITLE, YANDEX_VERIFICATION } from '@/lib/seo';
 import './globals.css';
-import './site.css';
 
 const prata = Prata({ subsets: ['latin', 'cyrillic'], weight: '400', variable: '--font-prata', display: 'swap' });
 const onest = Onest({ subsets: ['latin', 'cyrillic'], weight: ['400', '500'], variable: '--font-onest', display: 'swap' });
@@ -58,15 +57,15 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0F1417'
+  themeColor: '#0B141D'
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ru" className={`${prata.variable} ${onest.variable}`}>
       <body>
-        <div className="lp">
-          <a className="site-skip" href="#content">К содержанию</a>
+        <div className="site-shell">
+          <a className="skip-link" href="#content">К содержанию</a>
           <Header />
           {children}
           <Footer />

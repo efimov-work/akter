@@ -1,0 +1,484 @@
+.wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3.5vw, 44px);
+}
+
+/* 2. Featured Lots Preview */
+.lotsPreview {
+  background: #0B141D;
+  color: #F1F5F8;
+  padding: clamp(44px, 6vw, 76px) 0;
+  border-top: 1px solid rgba(196, 219, 236, 0.1);
+}
+
+.sectionHeadDark,
+.sectionHeadLight {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  margin-bottom: 24px;
+}
+
+.sectionHeadDark h2,
+.sectionHeadLight h2 {
+  margin: 0;
+  font-family: var(--fd);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
+  line-height: 1.14;
+}
+
+.sectionHeadDark h2 {
+  color: #F1F5F8;
+}
+
+.sectionHeadLight h2 {
+  color: #0F1D29;
+}
+
+.leadLight {
+  margin: 8px 0 0;
+  color: #475866;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  max-width: 58ch;
+}
+
+.lotCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.lotCard {
+  display: flex;
+  flex-direction: column;
+  background: rgba(18, 33, 47, 0.78);
+  border: 1px solid rgba(196, 219, 236, 0.18);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.lotCard:hover {
+  border-color: rgba(223, 203, 176, 0.55);
+  transform: translateY(-2px);
+}
+
+.lotThumb {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #12212F;
+}
+
+.lotThumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lotCard:hover .lotThumb img {
+  transform: scale(1.03);
+}
+
+.lotBody {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.lotMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.lotPrice {
+  font-family: var(--fd);
+  font-size: 1.38rem;
+  color: #DFCBB0;
+  font-variant-numeric: tabular-nums;
+}
+
+.lotSize {
+  font-size: 0.9rem;
+  color: #B4C4D2;
+  font-variant-numeric: tabular-nums;
+}
+
+.lotTitle {
+  margin: 2px 0 0;
+  font-family: var(--fd);
+  font-weight: 400;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  color: #F1F5F8;
+}
+
+.lotFloor {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #B4C4D2;
+}
+
+.lotMore {
+  margin-top: auto;
+  padding-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: #DFCBB0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 3. Compact Formats Strip */
+.formatsStrip {
+  background: #EEF2F5;
+  color: #0F1D29;
+  padding: clamp(44px, 5.5vw, 72px) 0;
+}
+
+.darkLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: #0F1D29;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.darkLink:hover {
+  color: #2B536D;
+}
+
+.formatGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.formatCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 29, 41, 0.1);
+  border-radius: 4px;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.formatCard:hover {
+  border-color: #2B536D;
+  transform: translateY(-2px);
+}
+
+.formatArea {
+  font-family: var(--fd);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  line-height: 1.08;
+  color: #0F1D29;
+  font-variant-numeric: tabular-nums;
+}
+
+.formatType {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #0F1D29;
+}
+
+.formatPrice {
+  font-size: 0.87rem;
+  line-height: 1.48;
+  color: #475866;
+}
+
+.formatAction {
+  margin-top: auto;
+  padding-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #2B536D;
+}
+
+/* 4. Architecture & Coast Highlight */
+.highlight {
+  background: #0B141D;
+  color: #F1F5F8;
+  padding: clamp(48px, 6.5vw, 88px) 0;
+}
+
+.highlightGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: clamp(28px, 4.5vw, 60px);
+  align-items: center;
+}
+
+.archMedia {
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(196, 219, 236, 0.18);
+  background: #12212F;
+}
+
+.archMedia img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.archBody {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.archBody h2 {
+  margin: 0;
+  font-family: var(--fd);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
+  line-height: 1.14;
+  color: #F1F5F8;
+}
+
+.leadDark {
+  margin: 0;
+  color: #B4C4D2;
+  font-size: 0.98rem;
+  line-height: 1.62;
+  max-width: 56ch;
+}
+
+.archFacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.archFact {
+  padding: 14px 16px;
+  border-radius: 4px;
+  background: rgba(18, 33, 47, 0.72);
+  border: 1px solid rgba(196, 219, 236, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.archFact dd {
+  margin: 0;
+  font-family: var(--fd);
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  color: #DFCBB0;
+  font-variant-numeric: tabular-nums;
+}
+
+.archFact dt {
+  font-size: 0.84rem;
+  color: #B4C4D2;
+}
+
+.distances {
+  margin: 4px 0 0;
+  border-top: 1px solid rgba(196, 219, 236, 0.16);
+}
+
+.distances > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(196, 219, 236, 0.16);
+  font-size: 0.94rem;
+}
+
+.distances dt {
+  color: #B4C4D2;
+}
+
+.distances dd {
+  margin: 0;
+  font-family: var(--fd);
+  color: #F1F5F8;
+  font-variant-numeric: tabular-nums;
+}
+
+.linksRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding-top: 6px;
+}
+
+.champagneBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 3px;
+  background: #DFCBB0;
+  color: #0B141D;
+  font-size: 0.94rem;
+  font-weight: 500;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.champagneBtn:hover {
+  background: #EADBC6;
+  color: #0B141D;
+}
+
+.champagneBtn:active {
+  transform: scale(0.98);
+}
+
+.ghostLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 0.93rem;
+  color: #F1F5F8;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ghostLink svg {
+  color: #6FA8C3;
+}
+
+.ghostLink:hover {
+  color: #DFCBB0;
+}
+
+/* 5. Serene Light Consultation Section */
+.consult {
+  background: #EEF2F5;
+  color: #0F1D29;
+  padding: clamp(48px, 6.5vw, 84px) 0;
+}
+
+.consultGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+
+.consultInfo h2 {
+  margin: 0;
+  font-family: var(--fd);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
+  line-height: 1.14;
+  color: #0F1D29;
+}
+
+.consultLead {
+  margin: 14px 0 0;
+  max-width: 48ch;
+  color: #475866;
+  font-size: 0.98rem;
+  line-height: 1.62;
+}
+
+.consultMeta {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(15, 29, 41, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.metaRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.96rem;
+  color: #0F1D29;
+  font-weight: 500;
+}
+
+.metaRow svg {
+  color: #2B536D;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.metaLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+
+.metaLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: #0F1D29;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.metaLinks a:hover {
+  color: #2B536D;
+}
+
+.consultForm {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 29, 41, 0.1);
+  border-radius: 4px;
+  padding: clamp(22px, 3vw, 34px);
+  box-shadow: 0 18px 44px -28px rgba(11, 20, 29, 0.22);
+}
+
+@media (max-width: 1020px) {
+  .lotCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .formatGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 920px) {
+  .highlightGrid,
+  .consultGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .lotCards,
+  .formatGrid {
+    grid-template-columns: 1fr;
+  }
+}

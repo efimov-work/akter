@@ -1,3 +1,4 @@
-export function requestHref(interest: string) {
-  return `/contacts?${new URLSearchParams({ interest })}#lead`;
+export function requestHref(interest?: string) {
+  const query = interest ? `?${new URLSearchParams({ interest })}` : '';
+  return `/contacts${query}`;
 }
